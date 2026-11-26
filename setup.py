@@ -1,14 +1,11 @@
-from setuptools import setup
-import sys
-import os
-
-# Determine platform
-arch = 'x86_64' if 'x86_64' in os.popen('uname -m').read() else 'aarch64'
+from setuptools import setup, find_packages
 
 setup(
-    name='resimkit-opt',
+    name='pillow-turbo',
     version='1.0.0',
-    description='Native LANCZOS optimizer',
-    py_modules=[],
-    data_files=[('lib', [f'_opt.cpython-311-{arch}-linux-gnu.so'])],
+    description='Native LANCZOS optimization for Pillow',
+    packages=find_packages(),
+    package_data={'pillow_turbo': ['*.so']},
+    include_package_data=True,
+    python_requires='>=3.8',
 )
